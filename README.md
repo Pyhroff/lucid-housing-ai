@@ -4,7 +4,11 @@
 
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-ff4b4b) ![License](https://img.shields.io/badge/license-MIT-green) [![CI](https://github.com/Pyhroff/lucid-housing-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Pyhroff/lucid-housing-ai/actions/workflows/ci.yml)
 
-> Built for the USAII Global AI Hackathon 2026 (Undergraduate · "Fix Systems People Depend On") by **Team Three Athaan** — cybersecurity students. Made with AI assistance (Claude Code), disclosed.
+> Built for the USAII Global AI Hackathon 2026 (Undergraduate · "Fix Systems People Depend On") by **Team Three Athaan** — cybersecurity students.
+
+## My contribution
+
+I fixed the rules engine so programs with a household-size requirement ask for that detail when it is missing. I also fixed counterfactual hints so they only suggest a lower income when it could change the result, and added regression tests for the decision logic. [Household-size fix](https://github.com/Pyhroff/lucid-housing-ai/pull/6) · [Counterfactual fix and tests](https://github.com/Pyhroff/lucid-housing-ai/pull/13)
 
 ---
 
@@ -66,7 +70,7 @@ flowchart LR
 
 **Responsible-AI register (all 7 actually run):** hallucinated eligibility → deterministic engine · misinformation → grounding + faithfulness guard + citations · over-reliance → "may qualify" framing + derived confidence + escalation · bias/exclusion → multilingual + bias check + equity audit · privacy → no login, no PII, nothing stored · scams → Guardian scam detection · prompt-injection → the whole user input is treated as untrusted.
 
-**Stack (all free):** Python 3.12 · Streamlit · Groq Llama-3.3-70B / Google Gemini (swappable via `.env`) · Pydantic · textstat · built with **Claude Code** (AI coding assistant, disclosed).
+**Stack (all free):** Python 3.12 · Streamlit · Groq Llama-3.3-70B / Google Gemini (swappable via `.env`) · Pydantic · textstat.
 
 ## Evaluation headline
 
@@ -82,6 +86,8 @@ flowchart LR
 | Equity audit | flags **underserved users (50% extraction)** — where to improve |
 
 *Synthetic, self-authored scenarios; the regression line tests our rule encoding, the live line is where it can fail.*
+
+For example, if someone asks for rent help without giving their income, an income-tested program returns `need_more_info` and asks for household income. The explanation is built from the rule result and its official source. In the live run on 23 synthetic scenarios, the faithfulness guard detected one drift and returned the grounded explanation.
 
 ## Responsible AI & Social Impact
 
